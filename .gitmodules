@@ -7,3 +7,6 @@
 [submodule "Sec-2/lib/foundry-devops"]
 	path = Sec-2/lib/foundry-devops
 	url = https://github.com/Cyfrin/foundry-devops
+[submodule "Sec-2Prac/lib/openzeppelin-contracts"]
+	path = Sec-2Prac/lib/openzeppelin-contracts
+	url = https://github.com/OpenZeppelin/openzeppelin-contracts
