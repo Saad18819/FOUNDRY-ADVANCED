@@ -36,7 +36,7 @@ assert(keccak256(abi.encodePacked(expectedName)) == keccak256(abi.encodePacked(a
     }
 
 
- // lesson 11 part 7 
+
 
 function testCanMintAndHaveBalance() public{
 
