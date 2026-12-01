@@ -14,11 +14,14 @@ s_tokenCounter = 0;
 }
 // coz erc721.sol has the constructor in it
 
+
 function mintNFT(string memory tokenUri) public{
 s_tokenIdToUri[s_tokenCounter] = tokenUri;
 _safeMint(msg.sender,s_tokenCounter); // function in ERC721 token
 s_tokenCounter++;
 }
+
+
 
 
 
