@@ -20,6 +20,39 @@ _safeMint(msg.sender,s_tokenCounter); // function in ERC721 token
 s_tokenCounter++;
 }
 
+
+
+/*
+    LEARNING(difference between safeMint and mint coz both exist on ERC721 thing)
+
+
+Imagine you're shipping a package:
+
+_safeMint = Knocking on the door and verifying someone is home to sign for the package before leaving it. If nobody answers, the courier brings it back (revert).
+
+_mint = Dropping the package on the doorstep and driving away—even if the house is abandoned and locked forever.
+
+Unless you built the house yourself and know the door is unlocked, always knock first (_safeMint).
+
+
+Use _safeMint 99% of the time. You only switch to _mint in very specific situations.
+
+When a user calls your mint() function, you don't know if msg.sender is a regular MetaMask wallet or a smart contract wallet (like Safe / Argent / an account abstraction wallet).
+
+If a user mints using a smart contract wallet that wasn't built to handle NFTs, _safeMint catches it and reverts, saving their money and preventing the NFT from being trapped forever.
+
+
+
+
+
+
+ */
+
+
+
+
+
+
 function tokenURI(uint256 tokenId) public view override returns(string memory){
   return s_tokenIdToUri[tokenId];
     
