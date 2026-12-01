@@ -18,8 +18,20 @@ contract basicNft is ERC721{
 
 function mint(string tokenUri) public{
 idToUri[tokenCounter] = tokenUri;
+_safeMint(msg.sender,tokenCounter);
 tokenCounter++;
+}
+
+
+
+
+function tokenUri() public{
 
 
 }
+
+
+
+
+
 }
