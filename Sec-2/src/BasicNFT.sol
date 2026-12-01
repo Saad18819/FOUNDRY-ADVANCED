@@ -4,7 +4,8 @@ pragma solidity ^0.8.19;
 
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 
-contract BasicNFT is ERC721{ 
+contract BasicNFT is ERC721{
+   
     uint256 private s_tokenCounter;
     mapping(uint256 tokenId =>string tokenUri) private s_tokenIdToUri;
 
@@ -38,7 +39,7 @@ LEARNINGS
 
 
 
-You don't get a tokenURI from minting—you prepare the tokenURI first, and then pass it into the contract during minting so the blockchain knows what that NFT represents.
+You don't get a tokenURI from minting—   you prepare the tokenURI first, and then pass it into the contract during minting so the blockchain knows what that NFT represents.
 
 Think of the NFT like a physical parcel:
 
