@@ -16,10 +16,14 @@ function setUp() public{
 }
 
 function testName() public{
-    string actualName ="Saad";
-    string expectedName = bn.name();
+    string memory actualName ="Saad";
+    string memory expectedName = bn.name();
 
     assertEq(keccak256(abi.encodePacked(actualName)),keccak256(abi.encodePacked(expectedName)));
 }
+
+
+
+
 
 }
