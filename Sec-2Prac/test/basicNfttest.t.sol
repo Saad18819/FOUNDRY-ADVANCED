@@ -18,17 +18,18 @@ function setUp() public{
     bn = dc.run();
 }
 
-function testName() public{
+function testName() public view{
     string memory actualName ="Saad";
     string memory expectedName = bn.name();
     assertEq(keccak256(abi.encodePacked(actualName)),keccak256(abi.encodePacked(expectedName)));
 }
 
 function testUri() public{
-vm.prank(saad);;
+vm.prank(saad);
 bn.mint(tUri);
 
 assert(bn.balanceOf(saad) == 1);
+assert(keccak256(abi.encodePacked(tUri))== keccak256(abi.encodePacked(bn.tokenURI(0))));
 }
 
 
