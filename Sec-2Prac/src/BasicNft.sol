@@ -25,13 +25,5 @@ tokenCounter++;
 
 
 
-function tokenUri() public{
-
-
-}
-
-
-
-
 
 }
