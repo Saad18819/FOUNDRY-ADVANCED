@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: MIT
+
+pragma solidity ^0.8.19;
+
+import {Test} from "forge-std/Test.sol";
+import {basicNft} from "../src/BasicNft.sol";
+import {deployContract} from "../DeployNft.s.sol";
+
+contract nfttesting is Test{
+ basicNft public bn;
+ deployContract public dc;
+
+function setUp() public{
+    dc = new deployContract();
+    bn = dc.run();
+}
+
+function testName() public{
+    string actualName ="Saad";
+    string expectedName = bn.name();
+
+    assertEq(Keccak256(abi.encodePacked(actualName)),Keccak256(abi.encodePacked(expectedName)));
+}
+
+}
