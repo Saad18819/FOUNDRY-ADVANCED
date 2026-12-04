@@ -22,6 +22,11 @@ _safeMint(msg.sender,tokenCounter);
 tokenCounter++;
 }
 
+function tokenURI(uint256 tokenId) public view override returns (string memory){
+string memory uri = idToUri[tokenId];
+return uri;
+}
+
 
 
 
