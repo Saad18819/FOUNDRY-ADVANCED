@@ -3,7 +3,7 @@ pragma solidity ^0.8.19;
 
 import {Script} from "forge-std/Script.sol";
 import {basicNft} from "../src/BasicNft.sol";
-
+import {DevOpsTools} from "lib/foundry-devops";
 
 
 contract interactContract is Script{
@@ -14,7 +14,7 @@ string public constant PUG = "ipfs://bafybeig37i6ir76s7mg5oobetncojcm3c3hxasyd4r
 
 function run() public{
 
-    
+
 }
 
     function mintTheContract(addresss deployedAdd) public{
