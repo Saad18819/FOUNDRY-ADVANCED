@@ -8,4 +8,20 @@ import {basicNft} from "../src/BasicNft.sol";
 
 contract interactContract is Script{
 
+string public constant PUG = "ipfs://bafybeig37i6ir76s7mg5oobetncojcm3c3hxasyd4rvid4jqhy4gkaheg4/?filename=0-PUG.json";
+
+
+
+function run() public{
+    
+}
+
+    function mintTheContract(addresss deployedAdd) public{
+
+        vm.startBroadcast();
+        basicNft(deployedAdd).mint(PUG);
+        vm.stopBroadcast();
+
+    }
+
 }
