@@ -13,7 +13,8 @@ string public constant PUG = "ipfs://bafybeig37i6ir76s7mg5oobetncojcm3c3hxasyd4r
 
 
 function run() public{
-
+address mostRecentDeployed = DevOpsTools.get_most_recent_deployment('basicNft',block.chainid);
+mintTheContract(mostRecentDeployed);
 
 }
 
