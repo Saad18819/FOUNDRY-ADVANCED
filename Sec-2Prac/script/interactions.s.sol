@@ -6,7 +6,7 @@ import {basicNft} from "../src/BasicNft.sol";
 import {DevOpsTools} from "lib/foundry-devops/src/DevOpsTools.sol";
 
 
-contract interactContract is Script{
+contract MintBasicNft is Script{
 
 string public constant PUG = "ipfs://bafybeig37i6ir76s7mg5oobetncojcm3c3hxasyd4rvid4jqhy4gkaheg4/?filename=0-PUG.json";
 
@@ -14,11 +14,11 @@ string public constant PUG = "ipfs://bafybeig37i6ir76s7mg5oobetncojcm3c3hxasyd4r
 
 function run() public{
 address mostRecentDeployed = DevOpsTools.get_most_recent_deployment('basicNft',block.chainid);
-MintBasicNft(mostRecentDeployed);
+mintNft(mostRecentDeployed);
 
 }
 
-    function MintBasicNft(address deployedAdd) public{
+    function mintNft(address deployedAdd) public{
 
         vm.startBroadcast();
         basicNft(deployedAdd).mint(PUG);
