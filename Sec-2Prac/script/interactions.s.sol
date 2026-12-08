@@ -18,7 +18,7 @@ mintTheContract(mostRecentDeployed);
 
 }
 
-    function mintTheContract(addresss deployedAdd) public{
+    function MintBasicNft(addresss deployedAdd) public{
 
         vm.startBroadcast();
         basicNft(deployedAdd).mint(PUG);

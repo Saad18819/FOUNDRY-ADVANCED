@@ -4,17 +4,17 @@ pragma solidity ^0.8.19;
 
 import {Test} from "forge-std/Test.sol";
 import {basicNft} from "../src/BasicNft.sol";
-import {deployContract} from "../script/DeployNft.s.sol";
+import {DeployBasicNft} from "../script/DeployBasicNft.s.sol";
 
 contract nfttesting is Test{
  basicNft public bn;
- deployContract public dc;
+ DeployBasicNft public dc;
 
  address public saad = makeAddr("SAAD");
  string public constant tUri = "ipfs://bafybeig37i6ir76s7mg5oobetncojcm3c3hxasyd4rvid4jqhy4gkaheg4/?filename=0-PUG.json";
 
 function setUp() public{
-    dc = new deployContract();
+    dc = new DeployBasicNft();
     bn = dc.run();
 }
 
