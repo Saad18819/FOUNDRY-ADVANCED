@@ -16,6 +16,13 @@ uint256 private s_tokenCounter;
 string private s_sadSvgImageUri;
 string private s_happySvgImageUri;
 
+enum Mood{
+    HAPPY,
+    SAD
+}
+
+mapping(uint256 => Mood) private s_tokenIdToMood;
+
 constructor(string memory sadSvgImageUri , string memory happySvgImageUri)ERC721("Mood NFT","MN"){
 
 s_tokenCounter = 0;
