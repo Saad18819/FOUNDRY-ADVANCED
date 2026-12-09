@@ -3,20 +3,22 @@
 pragma solidity ^0.8.19;
 
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+import {Base64} from "@openzeppelin/contracts/utils/Strings.sol";
+
 
 // basically the whole purpose for the moodnft is that based on the mood u can flip ur nft in to sad or happpy so we will be using 2 images sad and happy for the nft alright
 
 contract MoodNft is ERC721{
 
 uint256 private s_tokenCounter;
-string private s_sadSvg;
-string private s_happySvg;
+string private s_sadSvgImageUri;
+string private s_happySvgImageUri;
 
-constructor(string memory sadSvg , string memory happySvg)ERC721("Mood NFT","MN"){
+constructor(string memory sadSvgImageUri , string memory happySvgImageUri)ERC721("Mood NFT","MN"){
 
 s_tokenCounter = 0;
-s_sadSvg = sadSvg;
-s_happySvg = happySvg;
+s_sadSvgImageUri = sadSvgImageUri;
+s_happySvgImageUri = happySvgImageUri;
 
 
 }
@@ -81,4 +83,7 @@ LjggODguNmMuMyA0LjIgMy45IDcuNCA4LjEgNy40SDY2NGE4IDggMCAwIDAgOC04LjRDNjY3LjYg
 NjAwLjMgNTk3LjUgNTMzIDUxMiA1MzN6bTEyOC0xMTJhNDggNDggMCAxIDAgOTYgMCA0OCA0OCAw
 IDEgMC05NiAweiIvPg0KPC9zdmc+
 
+
+
+also this above string thing is not the tokenURI its the image URI okk
  */
