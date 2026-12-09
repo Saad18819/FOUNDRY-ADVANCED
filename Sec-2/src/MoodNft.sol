@@ -4,8 +4,9 @@ pragma solidity ^0.8.19;
 
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 
+// basically the whole purpose for the moodnft is that based on the mood u can flip ur nft in to sad or happpy so we will be using 2 images sad and happy for the nft alright
 
-contract MoodNft{
+contract MoodNft is ERC721{
 
 uint256 private s_tokenCounter;
 string private s_sadSvg;
@@ -20,6 +21,7 @@ s_happySvg = happySvg;
 
 }
 
+// we will write mint function so that anyone can mint the moodnft's
 function mintNft()  public{
     _safeMint(msg.sender,s_tokenCounter);
  s_tokenCounter++;  
