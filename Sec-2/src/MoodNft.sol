@@ -18,6 +18,7 @@ uint256 private s_tokenCounter;
 string private s_sadSvgImageUri;
 string private s_happySvgImageUri;
 
+
 enum Mood{
     HAPPY,
     SAD
