@@ -41,6 +41,11 @@ function mintNft()  public{
  s_tokenCounter++;  
 }
 
+// this function will give the baseUri of our metadata
+function _baseURI() internal pure override returns(string memory){
+    return "data:application/json;base64,";
+
+}
 
 function tokenURI(uint256 tokenId) public view override returns(string memory){
 
@@ -65,7 +70,9 @@ string memory tokenMetadata = string.concat(
 */
 // the above stuff is the metadata which we have written and its same as kinda any nft which u can see on the opensea 
 // but the above stuff we want that in bytes so we wont write it in the same above way okk
-
+return
+string(
+abi.encodePacked(
 Base64.encode(
 bytes(
     abi.encodePacked(
@@ -78,12 +85,14 @@ bytes(
      ' "}'
     )
      )
+)
+)
 );
 // coz of Base64.encode we will get the above metadata as giant piece of string okk as we got when we doe base64 -i image.file.name
 }
 }
 
-
+// 11:28
 
 /*
 STEPS
