@@ -37,7 +37,7 @@ s_happySvgImageUri = happySvgImageUri;
 // we will write mint function so that anyone can mint the moodnft's
 function mintNft()  public{
     _safeMint(msg.sender,s_tokenCounter);
-    s_tokenIdToMood(s_tokenCounter) = Mood.HAPPY;
+    s_tokenIdToMood[s_tokenCounter] = Mood.HAPPY;
  s_tokenCounter++;  
 }
 
@@ -70,7 +70,7 @@ string memory tokenMetadata = string.concat(
 */
 // the above stuff is the metadata which we have written and its same as kinda any nft which u can see on the opensea 
 // but the above stuff we want that in bytes so we wont write it in the same above way okk
-return
+
 return string(
             abi.encodePacked(
                 _baseURI(),
