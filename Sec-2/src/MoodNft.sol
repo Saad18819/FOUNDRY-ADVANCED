@@ -35,11 +35,22 @@ s_happySvgImageUri = happySvgImageUri;
 // we will write mint function so that anyone can mint the moodnft's
 function mintNft()  public{
     _safeMint(msg.sender,s_tokenCounter);
+    s_tokenIdToMood(s_tokenCounter) = Mood.HAPPY;
  s_tokenCounter++;  
 }
 
 
 function tokenURI(uint256 tokenId) public view override returns(string memory){
+
+string memory imageURI;
+if(s_tokenIdToMood[tokenId] == Mood.HAPPY){
+    imageURI = s_happySvgImageUri;
+}else{
+    imageURI = s_sadSvgImageUri;
+}
+
+
+
 string memory tokenMetadata = string.concat(
     '{"name":"',
     name(),
