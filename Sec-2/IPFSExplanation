@@ -161,13 +161,16 @@ so process is
 in terminal write
 
 1.base64 -i example.svg (this actuall converts character into 4 base64 string)
+(base64 string means that ASCII 64 standard characteres me convert karta data ko)
+
 
 u will get the big string type thing
 " PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcuLzIwMDAvc3ZnIiB3aWR0aD0iNTAwIiBoZWln
 aHQ9IjUwMCI+DQogIDx0ZXh0IHg9IjAiIHk9IjE1IiBmaWxsPSIjYzI2MjYyIj4gaGkhIFlvdSBi
 cm93c2VyIGRlY29kZWQgdGhpcyA8L3RleHQ+DQo8L3N2Zz4NCg== "
 
-now what u can actually do is some manipulation with this string type shit
+now what u can actually 
+do is some manipulation with this string type shit
 
 data:image/svg+xml;base64,
 PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcuLzIwMDAvc3ZnIiB3aWR0aD0iNTAwIiBoZWln
@@ -180,8 +183,8 @@ so basically this thing actually converted ur SVG into some type of string stuff
 
 data:image/svg+xml;base64, 
 the above stuff tells the browser's parser two things:  
- data:image/svg+xml — Interpret the payload as an SVG image.;
- base64, — Decode the following string from Base64 first.
+ data:image/svg+xml — What comes next is an SVG picture (not normal text);
+ base64, — "It's currently scrambled in Base64, so unscramble it first before showing the picture.
 
 
 
