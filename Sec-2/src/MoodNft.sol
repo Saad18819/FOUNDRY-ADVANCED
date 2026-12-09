@@ -73,6 +73,7 @@ string memory tokenMetadata = string.concat(
 return
 string(
 abi.encodePacked(
+    _baseURI(),
 Base64.encode(
 bytes(
     abi.encodePacked(
@@ -92,7 +93,7 @@ bytes(
 }
 }
 
-// 11:28
+
 
 /*
 STEPS
