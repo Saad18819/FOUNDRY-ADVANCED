@@ -93,7 +93,17 @@ return string(
 }
 }
 
+/*
+understanding the above function specifically the return part
 
+Every NFT needs a metadata file (a JSON text card) that tells MetaMask and OpenSea:
+ "Here is my name, my description, my traits, and my picture." 
+ Since you aren't using IPFS, this code builds that entire metadata file directly inside Solidity and turns it into a browser-readable link.
+
+
+
+
+ */
 
 /*
 STEPS
