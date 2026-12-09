@@ -3,10 +3,12 @@
 pragma solidity ^0.8.19;
 
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
-import {Base64} from "@openzeppelin/contracts/utils/Strings.sol";
+import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
 
 
 // basically the whole purpose for the moodnft is that based on the mood u can flip ur nft in to sad or happpy so we will be using 2 images sad and happy for the nft alright
+
+
 
 contract MoodNft is ERC721{
 
@@ -30,7 +32,18 @@ function mintNft()  public{
 }
 
 
-function tokenURI(uint256 tokenId) public view override returns(string memory){}
+function tokenURI(uint256 tokenId) public view override returns(string memory){
+string memory tokenMetadata = string.concat(
+    '{"name":"',
+    name(),
+     '", "description": "An NFT that reflects the owners mood.", "attributes":
+     [{"trait_type": "moodiness", "value":100}], "image": " ',
+     imageURi,
+     ' "}'
+     );
+
+// the above stuff is the metadata which we have written and its same as kinda any nft which u can see on the opensea 
+}
 }
 
 
