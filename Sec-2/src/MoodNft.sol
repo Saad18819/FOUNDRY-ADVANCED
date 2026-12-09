@@ -4,6 +4,8 @@ pragma solidity ^0.8.19;
 
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
+//base64 util allows u to transform bytes32 data into its Base64 string representation
+
 
 
 // basically the whole purpose for the moodnft is that based on the mood u can flip ur nft in to sad or happpy so we will be using 2 images sad and happy for the nft alright
@@ -50,7 +52,7 @@ if(s_tokenIdToMood[tokenId] == Mood.HAPPY){
 }
 
 
-
+/* 
 string memory tokenMetadata = string.concat(
     '{"name":"',
     name(),
@@ -60,7 +62,22 @@ string memory tokenMetadata = string.concat(
      ' "}'
      );
 
+*/
 // the above stuff is the metadata which we have written and its same as kinda any nft which u can see on the opensea 
+// but the above stuff we want that in bytes so we wont write it in the same above way okk
+
+bytes(
+    abi.encodePacked(
+
+     '{"name":"',
+    name(),
+     '", "description": "An NFT that reflects the owners mood.", "attributes":
+     [{"trait_type": "moodiness", "value":100}], "image": " ',
+     imageURi,
+     ' "}'
+    )
+     );
+
 }
 }
 
