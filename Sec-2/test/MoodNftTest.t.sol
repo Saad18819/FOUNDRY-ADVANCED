@@ -22,5 +22,6 @@ function testViewTokenURI() public{
     vm.prank(USER);
     moodNft.mintNft();
     console.log(moodNft.tokenURI(0));
+    // okayy if u actrually write this test without vm.prank then u will get the error coz this contract itself cannot receive nfts so u will get the invalidReceiver as the error
 }
 }
