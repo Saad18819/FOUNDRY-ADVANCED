@@ -23,6 +23,7 @@ enum Mood{
     SAD
 }
 
+
 mapping(uint256 => Mood) private s_tokenIdToMood;
 
 constructor(string memory sadSvgImageUri , string memory happySvgImageUri)ERC721("Mood NFT","MN"){
