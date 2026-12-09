@@ -21,7 +21,8 @@ moodNft = new MoodNft(SAD_SVG_URI , HAPPY_SVG_URI);
 function testViewTokenURI() public{
     vm.prank(USER);
     moodNft.mintNft();
-    console.log(moodNft.tokenURI(0));
+    console.log(moodNft.tokenURI(0)); // do forge test -vv to get the tokenUri in the terminal 
     // okayy if u actrually write this test without vm.prank then u will get the error coz this contract itself cannot receive nfts so u will get the invalidReceiver as the error
+// and when u paste the toekn uri in the browser we will get the metadata and when from there we paste the image uri in the browser we get the image 
 }
 }
