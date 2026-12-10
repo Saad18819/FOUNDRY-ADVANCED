@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: MIT
+
+pragma solidity ^0.8.19;
+
+import {Script} from "forge-std/Script.sol";
+import {MoodNft} from "../src/MoodNft.sol";
+import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
+
+contract DeployMoodNft is Script{
+
+function run() external returns (MoodNft){
+
+}
+
+
+// this function actually gonna do what we use to do in terminal like base64 -i {image file name}
+function svgToImageURI(string memory svg) public pure returns(string memory){
+ string memory baseURL = "data:image/sbg+xml;base64,";
+}
+}
