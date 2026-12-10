@@ -14,6 +14,9 @@ import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
 
 contract MoodNft is ERC721{
 
+// error
+error MoodNft_CantFlipMoodIfNotOwner();
+
 uint256 private s_tokenCounter;
 string private s_sadSvgImageUri;
 string private s_happySvgImageUri;
@@ -48,6 +51,22 @@ function _baseURI() internal pure override returns(string memory){
     return "data:application/json;base64,";
 
 }
+
+
+function flipMood(uint256 tokenId) public{
+    // only want the NFT owner to be able to change the mood
+    if(!_isApprovedOrOwner(msg.sender,tokenId)){
+        revert MoodNft_CantFlipMoodIfNotOwner();
+    }
+    if(s_tokenIdToModd[tokenId]==Mood.HAPPY){
+        s_tokenIdToModd[tokenId] = Mood.SAD;
+    }else{
+        s_tokenIdToModd[tokenId] = Mood.HAPPY;
+    }
+}
+
+
+
 
 function tokenURI(uint256 tokenId) public view override returns(string memory){
 
