@@ -15,9 +15,9 @@ function run() external returns (MoodNft){
 
 // this function actually gonna do what we use to do in terminal like base64 -i {image file name}
 function svgToImageURI(string memory svg) public pure returns(string memory){
- string memory baseURL = "data:image/sbg+xml;base64,";
+ string memory baseURL = "data:image/svg+xml;base64,";
  string memory svgBase64Encoded = Base64.encode(bytes(string(abi.encodePacked(svg))));
  return string(abi.encodePacked(baseURL,svgBase64Encoded));
- 
+
 }
 }
