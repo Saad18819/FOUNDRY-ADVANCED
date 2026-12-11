@@ -58,7 +58,7 @@ function _baseURI() internal pure override returns(string memory){
 
 function flipMood(uint256 tokenId) public{
     address owner = ownerOf(tokenId);
-    // only want the NFT owner to be able to change the mood and by the way in erc721 we have in built function isApprovedOrOwner so go through it once
+    // only want the NFT owner to be able to change the mood and by the way in erc721 we have in built function !_isAuthorized so go through it once
     if (!_isAuthorized(owner, msg.sender, tokenId)){
         revert MoodNft_CantFlipMoodIfNotOwner();
     }
