@@ -9,7 +9,7 @@ import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
 contract DeployMoodNft is Script{
 
 function run() external returns (MoodNft){
-
+ string memory sadSvg = vm.readFile("./img/");
 }
 
 

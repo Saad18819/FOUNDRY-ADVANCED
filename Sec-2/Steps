@@ -5,6 +5,7 @@
 5. foundry.toml remappings 
 and also  " fs_permissions = [{ access = "read", path = "./broadcast" }] "
 coz Foundry blocks scripts from reading or writing files on your computer unless you allow it. if You haven't given permission for broadcast/, so Foundry stopped the script. 
+and also make sure to do ffi=true for the devops tools
 
 FOR DEPLOYMENT ON SEPOLIA TESTNET(first write in .sol and then script file and then test then interaction.s.sol and then the deployment)
 
@@ -78,3 +79,5 @@ ZmlsbDpub25lOyBzdHJva2U6IGJsYWNrOyBzdHJva2Utd2lkdGg6IDM7Ii8+DQo8L3N2Zz4=
 2. write the code in src file okkk
 3. then write the script file for the moodNft and then to test it
 4. make the test file inside test folder to check the deployment script okkk 
+5. also in foundry.toml  give fs_permission to image path
+6. also ffi = true and fs_permission it is much safer to give path for read access through fs_permisssion then making ffi=true 
