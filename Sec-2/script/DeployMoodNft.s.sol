@@ -34,6 +34,7 @@ return moodNft;
 
 
 // this function actually gonna do what we use to do in terminal like base64 -i {image file name}
+// This function converts raw SVG code (e.g., <svg viewBox="0 0 200 200"...>) into a self-contained Data URI that any browser can render as an image without needing an external server.
 function svgToImageURI(string memory svg) public pure returns(string memory){
  string memory baseURL = "data:image/svg+xml;base64,";
  string memory svgBase64Encoded = Base64.encode(bytes(string(abi.encodePacked(svg))));
