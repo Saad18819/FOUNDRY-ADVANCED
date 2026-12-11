@@ -83,3 +83,4 @@ ZmlsbDpub25lOyBzdHJva2U6IGJsYWNrOyBzdHJva2Utd2lkdGg6IDM7Ii8+DQo8L3N2Zz4=
 6. also ffi = true and fs_permission it is much safer to give path for read access through fs_permisssion then making ffi=true 
 7. to deploy the file u gotta write in terminal
 "forge script script/DeployMoodNft.s.sol"
+8. and then u actually made a 2 folder inside the test file and based on the test u acordingly put that in that folder and then in integration u made a new folder for mood u write the stuff and test it
