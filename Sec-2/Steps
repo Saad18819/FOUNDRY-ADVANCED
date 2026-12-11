@@ -81,3 +81,5 @@ ZmlsbDpub25lOyBzdHJva2U6IGJsYWNrOyBzdHJva2Utd2lkdGg6IDM7Ii8+DQo8L3N2Zz4=
 4. make the test file inside test folder to check the deployment script okkk 
 5. also in foundry.toml  give fs_permission to image path
 6. also ffi = true and fs_permission it is much safer to give path for read access through fs_permisssion then making ffi=true 
+7. to deploy the file u gotta write in terminal
+"forge script script/DeployMoodNft.s.sol"
