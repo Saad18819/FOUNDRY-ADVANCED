@@ -10,7 +10,10 @@ import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
 
 // basically the whole purpose for the moodnft is that based on the mood u can flip ur nft in to sad or happpy so we will be using 2 images sad and happy for the nft alright
 
+/*
+(function mint -> tokenURI -> flipMood -> _baseURI )
 
+ */
 
 contract MoodNft is ERC721{
 
@@ -41,7 +44,7 @@ s_happySvgImageUri = happySvgImageUri;
 
 // we will write mint function so that anyone can mint the moodnft's
 function mintNft()  public{
-    _safeMint(msg.sender,s_tokenCounter);
+    _safeMint(msg.sender,s_tokenCounter); // inbuilt function
     s_tokenIdToMood[s_tokenCounter] = Mood.HAPPY;
  s_tokenCounter++;  
 }
@@ -270,3 +273,4 @@ IDEgMC05NiAweiIvPg0KPC9zdmc+
 
 also this above string thing is not the tokenURI its the image URI okk
  */
+
