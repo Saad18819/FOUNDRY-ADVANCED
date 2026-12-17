@@ -203,7 +203,7 @@ abi.encodePacked(
 What _baseURI() returns: "data:application/json;base64,"
 
 What abi.encodePacked does here: It glues that label right onto the front of your scrambled JSON string:
-data:application/json;base64,eyJuYW1lIjoiTW9vZCBORlQi...
+data:application/json;base64,eyJuYW1lIjoiTW9vZCBORlQi...   but abi.encode always returns bytes memory not strin memory so u again have to do string typecasting
 Why: Just like data:image/svg+xml;base64, told your browser "unscramble this into an SVG picture", data:application/json;base64, tells MetaMask and OpenSea: "Unscramble what comes next and read it as a JSON metadata file.
 
 
