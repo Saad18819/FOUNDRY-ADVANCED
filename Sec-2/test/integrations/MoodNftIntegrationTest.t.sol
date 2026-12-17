@@ -44,5 +44,5 @@ function testFlipTokenToSad() public{
 
 }
 
-//    in terminal u goota write this 
+//    in terminal u gotta write this 
 //   "forge test --match-path test/integrations/MoodNftIntegrationTest.t.sol -vv"
