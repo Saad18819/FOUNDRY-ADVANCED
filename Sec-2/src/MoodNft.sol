@@ -6,11 +6,24 @@ import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
 //base64 util allows u to transform bytes32 data into its Base64 string representation
 
+/*
+
+Normally, an NFT's metadata is just a JSON text snippet with quotes, brackets, spaces, and colons ({"name": "Mood NFT", ...}). 
+Browsers and wallets hate when you jam raw spaces, quotes, and weird symbols directly into a URL/URI—it breaks things.
+So Base64 takes that messy JSON and converts it into one clean, unbroken string made strictly of safe letters, numbers, +, /, and = (like eyJuYW1lIjoiTW9vZCBORlQi...). 
+When a wallet or browser reads it, it just unzips the bag back into the original JSON.
+
+
+
+ */
+
 
 
 // basically the whole purpose for the moodnft is that based on the mood u can flip ur nft in to sad or happpy so we will be using 2 images sad and happy for the nft alright
 
 /*
+writing order
+
 (function mint -> tokenURI -> flipMood -> _baseURI )
 
  */
@@ -114,6 +127,8 @@ return string(
         );
 
 // coz of Base64.encode we will get the above metadata as giant piece of string okk as we got when we doe base64 -i image.file.name
+
+// this is we get finally in the end as a string    data:application/json;base64,eyJuYW1lIjoiTW9vZCBORlQi...
 }
 }
 
