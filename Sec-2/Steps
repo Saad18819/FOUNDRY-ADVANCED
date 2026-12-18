@@ -88,4 +88,34 @@ ZmlsbDpub25lOyBzdHJva2U6IGJsYWNrOyBzdHJva2Utd2lkdGg6IDM7Ii8+DQo8L3N2Zz4=
 For deployment
 1.source .env
 2.make anvil
-3. change the terminal and then do make deployMood
+3. change the terminal and then do   "make deployMood"
+4. now the contract is deployed and then we have to mint nft as well so i am gonna mint nft through one of the anvil private key
+5. cast send "contract deployed address" "mintNft()" --rpc-url http://127.0.0.1:8545 --private-key "private key paste"
+6. now if u wanna see those mintnft then u shld import the account in metamask to get it
+
+
+TO DEPLOY IT ON TESTNET SEPOLIA DO THIS
+1. source .env
+
+2. forge script script/DeployMoodNft.s.sol:DeployMoodNft --rpc-url $SEPOLIA_RPC_URL --private-key $PRIVATE_KEY --broadcast
+
+
+you will get the contract address after deploying
+   
+3.To mint the NFT do this
+"cast send <YOUR_CONTRACT_ADDRESS> "mintNft()" --rpc-url $SEPOLIA_RPC_URL --private-key $PRIVATE_KEY" 
+
+4.Check that token ID 0 minted properly and returns your on-chain base64 URI:
+"cast call <YOUR_CONTRACT_ADDRESS> "tokenURI(uint256)" 0 --rpc-url $SEPOLIA_RPC_URL"
+
+
+View it in MetaMask
+Open MetaMask and make sure you are switched to the Sepolia network and the dummy account you used to mint.
+
+Go to the NFTs tab and click Import NFT.
+
+Paste your <YOUR_CONTRACT_ADDRESS> and enter 0 for the Token ID.
+
+
+
+// part 18 tmrw
