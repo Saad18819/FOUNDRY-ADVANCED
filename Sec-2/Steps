@@ -124,3 +124,45 @@ We have few others decentralized storage solutions which can store metadata some
 2.Arweave
 
 there is a great site "nft.storage" which will help you actually deploy your nft metadata onto this decentralized storage solution
+
+See 
+storing full PNGs, videos, or large JSON files directly inside Ethereum smart contract storage is way too expensive in gas, most NFT contracts only store a pointer (tokenURI) inside the contract. That pointer tells wallets and marketplaces where to fetch a JSON file describing the NFT
+
+{
+  "name": "MyNFT #1",
+  "description": "Cool NFT",
+  "image": "ipfs://.../image.png",
+  "attributes": [
+    { "trait_type": "Mood", "value": "Happy" }
+  ]
+}
+
+
+
+If that tokenURI points to a normal Web2 server (like AWS S3 or someone's website), the owner can edit the file, stop paying the server bill, or get shut down—turning the NFT into a broken link. That is why Web3 uses decentralized storage networks like Filecoin and Arweave.
+
+
+In a centralized system (like AWS S3 or Google Drive), the link points to a location ([server.com/nft.png](https://server.com/nft.png)). Whoever owns that server—or hacks it—can swap the image, delete it, or edit the JSON anytime while keeping the exact same URL.
+
+In a decentralized system (like IPFS/Filecoin or Arweave), the link points to the content itself via a cryptographic hash (like an IPFS CID or Arweave txId). Because that link is mathematically generated from the file's bytes:
+
+Even if someone gets the link, they can't overwrite what's behind it.
+
+Even you (the original uploader) can't edit it. If you change a single pixel or letter, the hash completely changes and generates a brand-new link.
+
+
+If you upload raw, unencrypted files to a public network like IPFS, Filecoin, or Arweave, then yes—anyone who gets that CID or transaction ID can read it. In fact, networks like Arweave are public and permanent, which is terrible if you accidentally upload a raw private photo or API key.
+
+However, decentralized storage doesn't mean you have to give up privacy. The standard fix is client-side encryption:
+
+You encrypt the file locally on your device using a key before uploading.
+
+You push that encrypted blob to IPFS/Filecoin/Arweave.
+
+Now, anyone on Earth can still fetch the file using the link, but all they see is unreadable gibberish. Only someone with the decryption key (or someone who meets an on-chain condition, like holding a specific NFT via a tool like Lit Protocol) can actually view it.
+
+Centralized platforms handle privacy with access control (checking your password before sending you the file). Decentralized platforms are public pipes, so privacy relies on cryptography (locking the file before putting it in the pipe).
+
+
+
+Beyond immutability and public readability, the other major split is single point of failure vs. censorship resistance: if a centralized company shuts down or decides to ban your account, your files vanish. In a decentralized network, as long as independent nodes are pinning or storing the data (under a Filecoin deal or Arweave's permaweb), no single company can pull the plug.
