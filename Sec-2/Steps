@@ -173,24 +173,24 @@ Beyond immutability and public readability, the other major split is single poin
 
 
 
-Filecoin & Arweave are the underlying decentralized blockchains/networks. Using them directly usually means managing wallets, native tokens (FIL or AR), storage deals, or node infrastructure yourself.
-
-nft.storage sits on top of IPFS and the Filecoin EVM to hide that complexity behind a simple web app and API—you hand it your file, and it handles the pinning and long-term Filecoin backup.
 
 
-IPFS is the protocol (how files are named and shared)
-IPFS is just a peer-to-peer network protocol—like HTTP, except instead of looking up a server address ([site.com/file.png](https://site.com/file.png)), it looks up a file's hash (CID).
-
-The big catch: IPFS has no blockchain, no token, and no built-in incentive to keep your file alive. If your laptop turns off and nobody else has downloaded/pinned your file, it effectively disappears from the network.
 
 
-IPFS is the protocol (how files are named and shared)
-IPFS is just a peer-to-peer network protocol—like HTTP, except instead of looking up a server address ([site.com/file.png](https://site.com/file.png)), it looks up a file's hash (CID).
-
-The big catch: IPFS has no blockchain, no token, and no built-in incentive to keep your file alive. If your laptop turns off and nobody else has downloaded/pinned your file, it effectively disappears from the network.
 
 
-Arweave is a completely separate stack (not built on IPFS)
-Arweave does not use IPFS, CIDs, or pinning at all.
+DIfference between IPFS VS FILECOIN VS ARWEAVE
 
-It is its own standalone network ("blockweave") with its own addressing (txId), its own consensus (SPoRA), and a one-time payment in AR to store data permanently across miners.
+IPFS only handles naming and sharing data. It generates a content hash (CID) and lets peers fetch that file from whoever happens to have it. It has no blockchain, no token, and no storage guarantee—if every node hosting your file deletes it or goes offline, the file disappears.
+
+Filecoin solves IPFS’s persistence problem using temporary, paid contracts. It is a separate blockchain built to work with IPFS: you pay storage providers in FIL to store your data for a set period, and they have to put up collateral and prove cryptographically that they still hold it during that deal.
+
+Arweave skips IPFS completely and focuses on permanent storage. It is its own standalone network where you pay a one-time fee in AR to store a file forever, using a transaction ID (txId) instead of an IPFS CID.
+
+The simplest analogy:
+
+IPFS = The address label and delivery system (like HTTP + BitTorrent).
+
+Filecoin = Renting a locked storage unit on a lease (renews when the lease ends).
+
+Arweave = Buying a permanent spot in a public vault with a single upfront payment.
