@@ -119,6 +119,10 @@ Paste your <YOUR_CONTRACT_ADDRESS> and enter 0 for the Token ID.
 
 
 
+
+
+DECENTRALISED STORAGE SYSTEM
+
 We have few others decentralized storage solutions which can store metadata some of them are:
 1.Filecoin
 2.Arweave
@@ -166,3 +170,9 @@ Centralized platforms handle privacy with access control (checking your password
 
 
 Beyond immutability and public readability, the other major split is single point of failure vs. censorship resistance: if a centralized company shuts down or decides to ban your account, your files vanish. In a decentralized network, as long as independent nodes are pinning or storing the data (under a Filecoin deal or Arweave's permaweb), no single company can pull the plug.
+
+
+
+Filecoin & Arweave are the underlying decentralized blockchains/networks. Using them directly usually means managing wallets, native tokens (FIL or AR), storage deals, or node infrastructure yourself.
+
+nft.storage sits on top of IPFS and the Filecoin EVM to hide that complexity behind a simple web app and API—you hand it your file, and it handles the pinning and long-term Filecoin backup.
