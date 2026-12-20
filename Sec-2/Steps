@@ -118,4 +118,9 @@ Paste your <YOUR_CONTRACT_ADDRESS> and enter 0 for the Token ID.
 
 
 
-// part 18 tmrw
+
+We have few others decentralized storage solutions which can store metadata some of them are:
+1.Filecoin
+2.Arweave
+
+there is a great site "nft.storage" which will help you actually deploy your nft metadata onto this decentralized storage solution
