@@ -176,3 +176,21 @@ Beyond immutability and public readability, the other major split is single poin
 Filecoin & Arweave are the underlying decentralized blockchains/networks. Using them directly usually means managing wallets, native tokens (FIL or AR), storage deals, or node infrastructure yourself.
 
 nft.storage sits on top of IPFS and the Filecoin EVM to hide that complexity behind a simple web app and API—you hand it your file, and it handles the pinning and long-term Filecoin backup.
+
+
+IPFS is the protocol (how files are named and shared)
+IPFS is just a peer-to-peer network protocol—like HTTP, except instead of looking up a server address ([site.com/file.png](https://site.com/file.png)), it looks up a file's hash (CID).
+
+The big catch: IPFS has no blockchain, no token, and no built-in incentive to keep your file alive. If your laptop turns off and nobody else has downloaded/pinned your file, it effectively disappears from the network.
+
+
+IPFS is the protocol (how files are named and shared)
+IPFS is just a peer-to-peer network protocol—like HTTP, except instead of looking up a server address ([site.com/file.png](https://site.com/file.png)), it looks up a file's hash (CID).
+
+The big catch: IPFS has no blockchain, no token, and no built-in incentive to keep your file alive. If your laptop turns off and nobody else has downloaded/pinned your file, it effectively disappears from the network.
+
+
+Arweave is a completely separate stack (not built on IPFS)
+Arweave does not use IPFS, CIDs, or pinning at all.
+
+It is its own standalone network ("blockweave") with its own addressing (txId), its own consensus (SPoRA), and a one-time payment in AR to store data permanently across miners.
